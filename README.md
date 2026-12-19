@@ -1,9 +1,4 @@
 # DathafaApps
-
-**Versi akun dan rekap bersama** ada di [panduan HP dan web](mobile/README.md). Gunakan berkas terbaru di **dist/Akun-v3**. Lihat [langkah pembaruan PythonAnywhere](mobile/pythonanywhere/README.md) sebelum memperbarui APK lama. Login membutuhkan internet. Bagian di bawah berlaku untuk aplikasi lokal Windows.
-
-DathafaApps membantu pekerja mencatat kondisi **sekelompok ayam di satu kandang**. Aplikasi mencocokkan tanda dari foto dan pengamatan dengan empat artikel penelitian. Setiap kemungkinan disajikan dalam satu paragraf dengan tautan artikel dan lokasi bukti. Hasilnya untuk skrining awal. Diagnosis dan keputusan penanganan memerlukan pemeriksaan dokter hewan.
-
 ## Kandang dan rekap bulanan
 
 Di **Rekap bulanan → Daftarkan kelompok**, masukkan populasi sehat awal sekali saja. Misalnya, daftarkan 100 ekor di kandang 01. Jika populasi lama sudah tercatat, jangan mendaftarkannya lagi. Tanpa populasi awal, rekap hanya mencakup jumlah yang dilaporkan.
@@ -17,12 +12,6 @@ Di **Rekap bulanan → Daftarkan kelompok**, masukkan populasi sehat awal sekali
 Sistem meneruskan jumlah ayam hidup ke bulan berikutnya. Kematian hanya muncul di bulan kejadian. Perhitungan mengikuti tanggal WIB dan urutan penyimpanan untuk laporan pada tanggal yang sama. Tanpa identitas per ekor, sistem tidak bisa mengenali dua petugas yang melaporkan kelompok yang sama secara terpisah. Sepakati siapa yang melaporkan kejadian dan gunakan **Edit** di riwayat untuk memperbaiki kesalahan.
 
 - Catatan kandang tersimpan di `%LOCALAPPDATA%\DathafaApps\kandang.sqlite3` pada akun Windows yang menjalankan server, terpisah dari instalasi. Data mencakup nomor kandang, tanggal, jumlah tiap kondisi, catatan teks, dan kode kasus bila terkait skrining. Gambar dan prediksi tidak disimpan di basis data. Untuk mencadangkan, tutup aplikasi dan salin berkas ini ke tempat aman. Jangan memakai basis data penelitian untuk mencoba data simulasi.
-
-## Versi Windows siap pakai
-
-Buka **dist\DathafaApps\DathafaApps.exe** untuk langsung menggunakan versi portabel. Biarkan folder `app` dan `runtime` di sebelah berkas EXE. Untuk memindahkan aplikasi lewat satu berkas, salin **dist\DathafaApps-Setup.exe**. Installer menyertakan kedua model dan Python. Keduanya menggunakan alamat lokal dengan port otomatis. Klik **Tutup DathafaApps** setelah laporan disimpan.
-
-Panduan penggunaan versi Windows ada di [windows/README.md](windows/README.md). Gunakan perintah di bagian berikut jika menjalankan kode sumber dari Python, termasuk untuk akses melalui HP.
 
 ## Coba di laptop yang sudah disiapkan
 
