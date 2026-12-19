@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="id" data-theme="dark" data-desktop>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DathafaApps · Skrining kesehatan ayam</title>
+  <meta name="theme-color" content="#101916">
+  <meta name="color-scheme" content="dark light">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/chicken.svg">
+  <link rel="stylesheet" href="/static/flock.css">
+  <link rel="stylesheet" href="/static/theme.css">
+  <script src="/static/flock.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body data-today="{{ today }}">
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true"><use href="/static/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+{% macro count_fields(prefix) -%}
+<fieldset class="group-input" id="{{ prefix }}-counts">
+  <legend>Jumlah ayam <small>(ekor)</small></legend>
+  <p class="hint">Isi hanya perubahan baru. Jika dua ayam sakit dan satu lagi mati, isi 2 di Sakit baru dan 1 di Mati.</p>
+  <div class="fields count-fields">
+    {% for key, label in [('sick','Sakit baru'),('dead','Mati'),('dead_sick','Dari jumlah yang mati, berapa yang sudah tercatat sakit?'),('recovered','Sembuh'),('healthy','Tambahan sehat')] %}
+    <label class="count-{{ key }}">{{ label }}
+      <input class="{{ prefix }}-amount" id="{{ prefix }}-{{ key }}" type="number" min="0" max="1000000" step="1" inputmode="numeric" placeholder="0" autocomplete="off">
+    </label>
+    {% endfor %}
+  </div>
+  <p class="hint">Masukkan ayam yang sebelumnya sakit lalu pulih di Sembuh. Tambahan sehat hanya untuk ayam yang baru masuk kandang.</p>
+</fieldset>
+{%- endmacro %}
+<header class="site-head">
+  <div class="wrap top">
+    <a class="logo" href="#skrining" aria-label="DathafaApps">
+      <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+        <rect width="44" height="44" rx="14" fill="#126351"/>
+        <path d="M11 17q-5-8 4-6 2-9 7-1 8-5 7 5" fill="#ffb666"/>
+        <path d="M7 32q5-4 5-12a9 9 0 0 1 18 0v2l6 4-7 1q-1 9-13 8Z" fill="#fffef5"/>
+        <circle cx="23.5" cy="20.5" r="3.7" fill="none" stroke="#126351" stroke-width="2.2"/>
+        <path d="m21 23-4 5" fill="none" stroke="#126351" stroke-linecap="round" stroke-width="2.4"/>
+      </svg>Dathafa<span>Apps</span>
+    </a>
+    <nav><a href="#skrining" id="screen-nav">{{ icon('scan') }}Skrining</a><a href="#rekap" id="flock-nav">{{ icon('list') }}Rekap bulanan</a><a href="#pustaka" id="library-nav">{{ icon('book') }}Pustaka jurnal</a></nav>
+    <span class="local"><i></i> Pemrosesan lokal</span>
+    <button id="new-case" class="outline">{{ icon('plus') }}Kasus baru</button>
+    <button type="button" data-theme-toggle aria-label="Gunakan mode terang"></button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="screen">
+    <div id="editor">
+      <div class="intro">
+        <h1>Skrining kesehatan ayam</h1>
+        <p>Catat jumlah ayam dengan gejala yang sama di satu kandang. Untuk gejala berbeda, buat laporan terpisah.</p>
+      </div>
+      <form id="case-form">
+        <div class="column">
+          <section class="card photo">
+            <div class="card-title"><span class="tile">{{ icon('camera') }}</span><h2>Foto ayam</h2>
+              <button class="link" type="button" id="example">{{ icon('image') }}Coba contoh</button>
+            </div>
+            <details class="vision-about">
+              <summary>Apa yang bisa dilihat AI dari foto?</summary>
+              <p>YOLO11n mencari lima pola pada gambar. Model menandai lokasi yang menyerupai wajah bengkak, mata berair atau hidung berlendir, bintil, keropeng, atau leher terpuntir.</p>
+              <p>Pilih <strong>Coba contoh</strong> untuk membandingkan kotak kuning dengan cuplikan tanpa penanda. Pemeriksaan cahaya dan detail membantu menentukan kapan foto perlu diulang. Konfirmasikan apa yang kamu lihat di bagian Pengamatan.</p>
+              <p>Model dapat melewatkan atau keliru menandai suatu pola. Hasil foto saja tidak dapat menentukan penyakit atau memastikan ayam sehat.</p>
+            </details>
+            <input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp">
+            <input type="file" id="capture" hidden accept="image/*" capture="environment">
+            <button type="button" id="drop" class="drop">
+              <img src="/static/chicken.svg" alt="" width="244" height="153">
+              <span class="primary">{{ icon('upload') }}Pilih dari galeri</span>
+              <span class="muted">atau seret foto ke sini</span>
+            </button>
+            <div id="preview" hidden>
+              <canvas id="canvas" aria-label="Foto dengan penanda deteksi"></canvas>
+              <button type="button" id="clear" class="outline" title="Hapus foto" aria-label="Hapus foto">{{ icon('close') }}</button>
+            </div>
+            <video id="video" playsinline muted hidden></video>
+            <div class="pair">
+              <button class="outline" id="take" type="button">{{ icon('camera') }}Ambil foto</button>
+              <button class="outline" id="live" type="button">{{ icon('video') }}<span>Kamera langsung</span></button>
+            </div>
+            <button class="primary wide" id="freeze" type="button" hidden>Gunakan bingkai ini</button>
+            <p id="status" role="status">Gunakan foto yang terang dan fokus pada satu ayam.</p>
+            <section id="vision-review" hidden aria-labelledby="vision-title">
+              <div class="vision-header">
+                <h3 id="vision-title">Tinjau hasil AI</h3>
+                <div id="vision-nav" role="group" aria-label="Pilih area deteksi" hidden>
+                  <button type="button" id="vision-prev" class="outline" aria-label="Area sebelumnya">{{ icon('back') }}</button>
+                  <span id="vision-index"></span>
+                  <button type="button" id="vision-next" class="outline" aria-label="Area berikutnya">{{ icon('arrow') }}</button>
+                </div>
+              </div>
+              <div class="vision-body">
+                <canvas id="vision-crop" role="img" aria-label="Cuplikan tanpa penanda"></canvas>
+                <div>
+                  <strong id="vision-label"></strong>
+                  <small id="vision-size"></small>
+                  <small id="vision-quality"></small>
+                </div>
+              </div>
+              <p id="vision-advice"></p>
+              <small id="vision-legend"></small>
+            </section>
+            <div id="detections"></div>
+          </section>
+          <section class="card notes">
+            <div class="card-title"><span class="tile">{{ icon('pen') }}</span><h2><label for="note">Catatan pengamat</label></h2><span class="optional">Opsional</span></div>
+            <textarea id="note" maxlength="600" rows="3" placeholder="Contoh, ayam sering bersin dan matanya berair sejak kemarin."></textarea>
+            <div class="note-tools">
+              <button class="link" type="button" id="suggest">{{ icon('spark') }}Cari gejala dari catatan</button>
+              <small id="counter">0/600</small>
+            </div>
+            <div id="suggestions" aria-live="polite"></div>
+            <p class="hint">Hanya tanda pada foto dan pilihan di formulir yang masuk ke analisis. Catatan disertakan dalam laporan.</p>
+          </section>
+        </div>
+        <section class="card questions">
+          <div class="card-title"><span class="tile">{{ icon('list') }}</span><h2>Pengamatan</h2><span id="progress">0 / {{ signs|length }} terjawab</span></div>
+          <div class="fields">
+            <label>Nomor kandang<input type="text" id="coop" maxlength="24" placeholder="Mis. 01" list="coop-codes" autocomplete="off"></label>
+            <label>Sejak kapan berubah?
+              <select id="onset">
+                <option>Tidak tahu</option><option>Hari ini</option><option>1–2 hari lalu</option>
+                <option>3–7 hari lalu</option><option>Lebih dari seminggu</option><option>Tidak ada perubahan</option>
+              </select>
+            </label>
+          </div>
+          {{ count_fields('screen') }}
+          <p id="save-help" class="hint">Kosongkan jumlah untuk skrining saja. Isi jumlah untuk menyimpan laporan ke rekap bulanan.</p>
+          <div class="list-head"><strong>Tanda yang diamati</strong><button class="link" id="clear-answers" type="button">Atur ulang</button></div>
+          {% for key, label in signs.items() %}
+          <div class="symptom" role="group" aria-labelledby="label-{{ key }}">
+            <span id="label-{{ key }}">{{ label }}</span>
+            <div class="switch">
+              {% for value, choice in [('yes','Ya'),('no','Tidak'),('?','Tidak tahu')] %}
+              <label><input type="radio" name="{{ key }}" value="{{ value }}" {% if value == '?' %}checked{% endif %}><span>{{ choice }}</span></label>
+              {% endfor %}
+            </div>
+          </div>
+          {% endfor %}
+          <p class="hint">Biarkan “Tidak tahu” jika tanda belum dapat diamati.</p>
+          <p role="alert" id="form-error"></p>
+          <button id="submit" class="primary wide">{{ icon('spark') }}<span>Analisis kasus</span>{{ icon('arrow') }}</button>
+        </section>
+      </form>
+    </div>
+    <section id="report" hidden>
+      <div class="intro">
+        <button class="link" id="edit">{{ icon('back') }}Ubah pengamatan</button>
+        <h1>Hasil skrining</h1><p id="case-info"></p>
+      </div>
+      <div class="report-layout">
+        <div class="column">
+          <section id="decision" class="card">
+            <h2 id="decision-title"></h2>
+            <p id="conflicts"></p>
+            <p>Skrining awal ini tidak memastikan penyakit. Jika kondisi memburuk atau terjadi kematian mendadak, segera hubungi dokter hewan atau dinas setempat.</p>
+            <a href="{{ guidance }}" target="_blank" rel="noopener noreferrer">Panduan tanda bahaya · USDA APHIS ↗</a>
+          </section>
+          <section class="card">
+            <h2>Kemungkinan dari literatur</h2>
+            <p class="hint">Urutan mengikuti jumlah tanda yang cocok. Beberapa penyakit dapat memiliki tanda serupa.</p>
+            <div id="matches"></div>
+            <p id="followup"></p>
+            <small id="method"></small>
+          </section>
+        </div>
+        <div class="column summary">
+          <section class="card">
+            <h2>Ringkasan kasus</h2>
+            <img id="report-photo" alt="Foto dengan tanda yang terdeteksi" hidden>
+            <dl id="summary"></dl>
+          </section>
+          <section class="card actions" id="save-report">
+            <h2>Catatan kandang</h2>
+            <p class="hint" id="saved-message"></p>
+            <button id="record-case" class="outline wide">{{ icon('plus') }}Catat kondisi</button>
+            <a id="view-month" href="#rekap">Lihat rekap bulanan →</a>
+          </section>
+          <section class="card actions">
+            <h2>Bagikan laporan</h2>
+            <p class="hint">Tinjau isi laporan. Pilih penerima sendiri saat membagikan.</p>
+            <button class="primary wide" id="share">{{ icon('share') }}Bagikan laporan</button>
+            <div class="pair">
+              <button class="outline" id="print">{{ icon('print') }}Cetak / PDF</button>
+              <button class="outline" id="copy">{{ icon('copy') }}Salin teks</button>
+            </div>
+            <button class="link" id="export">{{ icon('download') }}Unduh data untuk dokter hewan</button>
+            <small>JSON berisi foto asli yang disesuaikan ukurannya dan pengamatan, tanpa prediksi model.</small>
+            <p id="share-status" role="status"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </section>
+  {% include 'flock.html' %}
+  <section id="library" hidden>
+    <div class="intro"><h1>Pustaka jurnal</h1><p>Empat artikel untuk pencocokan tanda pada ayam dan <a href="#research-list" id="research-shortcut">{{ research_papers|length }} artikel pendukung dengan PDF</a>.</p></div>
+    <div class="papers">
+      {% for code, paper in papers.items() %}
+      <article class="card">
+        <small>{{ paper.journal }} · {{ paper.citation }}</small>
+        <h2>{{ paper.name }}</h2>
+        <p>{{ paper.title }}</p>
+        <div class="tags">{% for key in signs if key in paper.passages|map('first')|sum(start=[]) %}<span>{{ signs[key] }}</span>{% endfor %}</div>
+        <p class="hint">{{ paper.location }}<br>DOI {{ paper.doi }}</p>
+        <a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">Baca artikel ↗</a>
+      </article>
+      {% endfor %}
+    </div>
+    <section class="card about"><h2>Cara kerja DathafaApps</h2>
+      <p>YOLO11n menandai lima pola visual. Jawaban “Ya” menambahkan tanda. Jika jawaban “Tidak” bertentangan dengan foto, tanda itu perlu diperiksa ulang dan dikeluarkan dari pencocokan. “Tidak tahu” membiarkan informasi dari foto tetap tersedia.</p>
+      <p>Aplikasi mencari ringkasan artikel di pustaka lokal berdasarkan tanda yang ditemukan. {% if has_llm %}Jika ada beberapa pilihan, {{ model_name }} membantu memilih ringkasan atau pertanyaan lanjutan. {% endif %}Judul, isi medis, dan tautan disiapkan dari artikel yang tercantum di atas. Penyakit di luar pustaka ini tetap mungkin terjadi.</p>
+      <a href="https://huggingface.co/Evet-Africa/poultry-disease-detector" target="_blank" rel="noopener noreferrer">Model visual Evet-Africa ↗</a>
+    </section>
+    <section class="card reading" id="research-list" aria-labelledby="research-heading" tabindex="-1">
+      <h2 id="research-heading">Penelitian pendukung</h2>
+      <p class="hint">Bacaan tentang pemantauan ayam dan metode penelitian. Artikel ini tidak dipakai untuk menentukan hasil skrining. Ketuk judul untuk membaca ringkasan.</p>
+      {% for item in research_papers %}
+      <div class="reading-entry">
+        <details>
+          <summary><span>{{ item.topic }} <small>{{ item.citation }}</small></span></summary>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <p class="hint">{{ item.journal }}, {{ item.volume }}</p>
+          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Laman jurnal ↗</a>
+          <span class="hint">DOI {{ item.doi }}</span>
+        </details>
+        <a class="outline" href="{{ item.pdf }}" target="_blank" rel="noopener noreferrer" aria-label="Buka PDF {{ item.topic }}">{{ icon('download') }} PDF</a>
+      </div>
+      {% endfor %}
+    </section>
+  </section>
+  <footer>{{ icon('info') }}<span>Alat bantu skrining awal. Diagnosis memerlukan pemeriksaan dokter hewan.</span></footer>
+</main>
+<dialog id="reset-dialog">
+  <h2>Mulai kasus baru?</h2><p>Foto, jawaban, dan laporan saat ini akan dihapus dari halaman. Catatan kandang yang sudah disimpan tetap tersedia.</p>
+  <form method="dialog" class="pair"><button class="outline" value="cancel">Batal</button><button value="reset" class="primary">Mulai kasus baru</button></form>
+</dialog>
+<script id="catalog" type="application/json">{{ {'signs': signs, 'papers': papers}|tojson }}</script>
+</body>
+</html>

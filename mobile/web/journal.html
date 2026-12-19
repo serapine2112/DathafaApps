@@ -1,0 +1,24 @@
+<dialog id="journal-dialog" aria-labelledby="journal-heading">
+  <form id="journal-form">
+    <div class="journal-heading">
+      <h2 id="journal-heading">Ubah rujukan</h2>
+      <button class="link" type="button" id="journal-cancel">Tutup</button>
+    </div>
+    <p class="hint">Periksa artikel sumber sebelum menyimpan. Perubahan berlaku untuk seluruh pengguna.</p>
+    <div class="fields">
+      <label>Nama jurnal<input id="journal-journal" required maxlength="180"></label>
+      <label>Sitasi singkat<input id="journal-citation" required maxlength="180"></label>
+      <label class="journal-wide">Judul artikel<input id="journal-title" required maxlength="480"></label>
+      <label class="journal-wide">Lokasi bukti dalam artikel<input id="journal-location" required maxlength="250"></label>
+      <label class="journal-wide">DOI<input id="journal-doi" required maxlength="200" spellcheck="false" autocapitalize="none"></label>
+      <label class="journal-wide">Tautan artikel HTTPS<input id="journal-url" type="url" required maxlength="800" spellcheck="false" autocapitalize="none"></label>
+    </div>
+    <h3>Ringkasan menurut tanda</h3>
+    <div id="journal-passages" class="fields"></div>
+    <p class="entry-error" role="alert" id="journal-error"></p>
+    <div class="journal-actions">
+      <button type="button" class="link" id="journal-reset" hidden>Pulihkan versi sistem</button>
+      <button class="primary" id="journal-submit" type="submit">Simpan perubahan</button>
+    </div>
+  </form>
+</dialog>

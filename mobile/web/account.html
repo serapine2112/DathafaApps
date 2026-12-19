@@ -1,0 +1,256 @@
+<section id="auth-gate" aria-label="Akun DathafaApps">
+  <div class="auth-frame">
+    <div class="auth-brand">
+      <div class="auth-logo-row">
+      <div class="logo">
+        <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+          <rect width="44" height="44" rx="14" fill="#126351"/>
+          <path d="M11 17q-5-8 4-6 2-9 7-1 8-5 7 5" fill="#ffb666"/>
+          <path d="M7 32q5-4 5-12a9 9 0 0 1 18 0v2l6 4-7 1q-1 9-13 8Z" fill="#fffef5"/>
+          <circle cx="23.5" cy="20.5" r="3.7" fill="none" stroke="#126351" stroke-width="2.2"/>
+          <path d="m21 23-4 5" fill="none" stroke="#126351" stroke-linecap="round" stroke-width="2.4"/>
+        </svg>Dathafa<span>Apps</span>
+      </div>
+      <button type="button" data-theme-toggle aria-label="Gunakan mode terang"></button>
+      </div>
+      <img src="/static/chicken.svg" alt="" width="320" height="200">
+      <div class="auth-caption">
+        <strong>Catatan kesehatan ayam</strong>
+        <p>Saat kamu mencatat kondisi ayam, namamu akan tercantum sebagai pelapor di rekap Excel.</p>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <p id="auth-loading" role="status">Memeriksa sesi…</p>
+      <noscript>Aktifkan JavaScript untuk menggunakan DathafaApps.</noscript>
+      <p id="auth-message" class="acct-message" role="status" aria-live="polite" tabindex="-1"></p>
+      <form id="login-form" class="acct-form" method="post" hidden>
+        <h1 id="login-title">Masuk</h1>
+        <p id="login-help">Gunakan nama pengguna dari menu Akun saya. Akun lama yang belum punya nama pengguna bisa memilihnya saat masuk.</p>
+        <label for="login-phone">Nomor HP</label>
+        <input id="login-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0812-3456-7890" required maxlength="48">
+        <label for="login-username">Nama pengguna</label>
+        <input id="login-username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+               placeholder="Mis. budi_01" required maxlength="64" aria-describedby="login-help">
+        <label for="login-password">Kata sandi</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required maxlength="128">
+        <div class="auth-options">
+          <label><input type="checkbox" id="remember-me">Ingat saya (30 hari)</label>
+          <button id="forgot-password" class="link" type="button" aria-controls="forgot-help" aria-expanded="false">Lupa kata sandi?</button>
+        </div>
+        <p id="forgot-help" class="acct-message" hidden>Hubungi admin peternakan untuk meminta kata sandi sementara. Setelah masuk, kamu perlu membuat kata sandi baru.</p>
+        <button class="primary wide" id="login-submit" type="submit">Masuk</button>
+        <button class="outline wide" id="scan-qr" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M7 7h3v3H7zm7 0h3v3h-3zM7 14h3v3H7zm7 0h1v3h2m0-3h.1"/></svg>
+          Pindai QR
+        </button>
+        <a href="/app-v3" class="qr-return" id="admin-back" hidden>Kembali ke halaman masuk biasa</a>
+        <p class="auth-alternate">Belum punya akun? <button type="button" id="show-register" class="link">Daftar</button></p>
+        <a href="/unduh" id="download-link"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Unduh aplikasi</a>
+      </form>
+      <form id="qr-form" class="acct-form" method="post" hidden>
+        <h1>Masuk pegawai</h1>
+        <p id="qr-employee-info" role="status">Memeriksa kode QR…</p>
+        <button class="primary wide" id="qr-confirm" type="submit" disabled hidden>Masuk dengan QR</button>
+        <a href="/app-v3" class="qr-return" id="qr-back">Batal dan kembali ke halaman masuk</a>
+      </form>
+      <form id="register-form" class="acct-form" method="post" hidden>
+        <h1>Daftar akun</h1>
+        <p>Admin peternakan perlu menyetujui pendaftaranmu sebelum kamu bisa masuk.</p>
+        <label for="register-name">Nama lengkap</label>
+        <input id="register-name" type="text" autocomplete="name" placeholder="Nama pelapor di rekap Excel" required minlength="2" maxlength="80">
+        <label for="register-phone">Nomor HP</label>
+        <input id="register-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812-3456-7890" required maxlength="48">
+        <label for="register-username">Nama pengguna</label>
+        <input id="register-username" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"
+               placeholder="Mis. budi_01" required maxlength="64" aria-describedby="username-help">
+        <small id="username-help">Gunakan 3–30 karakter dari huruf A–Z, angka, titik (.) atau garis bawah (_). Huruf besar dan kecil dianggap sama.</small>
+        <label for="register-password">Kata sandi</label>
+        <input id="register-password" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" required minlength="8" maxlength="128">
+        <label for="register-confirm">Ulangi kata sandi</label>
+        <input id="register-confirm" type="password" autocomplete="new-password" placeholder="Masukkan lagi kata sandi" required minlength="8" maxlength="128">
+        <button class="primary wide" id="register-submit" type="submit">Daftar</button>
+        <p class="auth-alternate">Sudah punya akun? <button type="button" id="show-login" class="link">Masuk</button></p>
+      </form>
+      <div id="auth-required" hidden>
+        <h1>Ganti kata sandi</h1>
+        <p>Kamu perlu mengganti kata sandi sementara sebelum membuka aplikasi.</p>
+        <button type="button" id="auth-change" class="primary wide">Ganti kata sandi</button>
+        <button type="button" id="auth-signout" class="link wide">Keluar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog id="password-dialog" class="acct-dialog" aria-labelledby="password-title">
+  <form id="password-form" class="acct-form" method="post">
+    <h2 id="password-title">Ganti kata sandi</h2>
+    <p id="password-info"></p>
+    <label for="password-current" id="password-current-label">Kata sandi saat ini</label>
+    <input id="password-current" type="password" autocomplete="current-password" required maxlength="128">
+    <label for="password-new">Kata sandi baru</label>
+    <input id="password-new" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" minlength="8" maxlength="128" required>
+    <label for="password-confirm">Ulangi kata sandi baru</label>
+    <input id="password-confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+    <p id="password-error" class="acct-message" role="alert"></p>
+    <button class="primary wide" id="password-submit" type="submit">Simpan kata sandi</button>
+    <button class="link wide" id="password-cancel" type="button">Batal</button>
+  </form>
+</dialog>
+
+<dialog id="admin-dialog" class="acct-dialog" aria-labelledby="admin-title">
+  <section id="admin-overview">
+    <div class="admin-head">
+      <div>
+        <p>Dashboard admin</p>
+        <h2 id="admin-title">Kelola pengguna</h2>
+      </div>
+      <button id="admin-logs" class="outline" type="button" aria-controls="logs-page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2"/></svg>
+        <span>Log <span class="logs-long">admin</span></span>
+      </button>
+      <button id="admin-close" class="outline" type="button" aria-label="Tutup dashboard admin">
+        <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div id="admin-qr-tools" hidden>
+      <div><strong>Akses QR</strong><small>Admin utama</small></div>
+      <button id="admin-qr-login" type="button" class="outline">QR admin</button>
+      <button id="admin-qr-download" type="button" class="outline">QR unduhan</button>
+    </div>
+    <button id="admin-wa" type="button" class="outline wide" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 1-11.5 7.2L3 20l1.8-5.5A8 8 0 1 1 20 11Z"/><path d="M8.5 10h7m-7 3h4"/></svg>
+      Notifikasi WhatsApp
+    </button>
+    <button id="admin-drive" type="button" class="outline wide" hidden>Google Drive · Bukti foto</button>
+    <div id="admin-filters" role="group" aria-label="Filter status pengguna">
+      <button type="button" data-status="all" aria-pressed="true">Semua<strong>0</strong></button>
+      <button type="button" data-status="pending" aria-pressed="false">Menunggu<strong>0</strong></button>
+      <button type="button" data-status="active" aria-pressed="false">Aktif<strong>0</strong></button>
+      <button type="button" data-status="disabled" aria-pressed="false">Nonaktif<strong>0</strong></button>
+    </div>
+    <div class="admin-tools">
+      <input type="search" id="admin-search" aria-label="Cari nama lengkap, nama pengguna, atau nomor HP" placeholder="Nama, @akun, HP" autocomplete="off">
+      <button type="button" id="admin-refresh" class="outline" aria-label="Muat ulang pengguna">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-1.4 7M20 4v6h-6"/></svg>
+        <span>Muat ulang</span>
+      </button>
+    </div>
+    <p id="admin-message" class="acct-message" role="status"></p>
+    <div id="admin-users"></div>
+    <p id="admin-empty" hidden>Tidak ada pengguna yang cocok.</p>
+  </section>
+  <section id="admin-temporary" hidden>
+    <h2 id="temporary-title" tabindex="-1">Kata sandi sementara</h2>
+    <p id="temporary-who"></p>
+    <output id="temporary-password"></output>
+    <p>Kata sandi ini hanya tampil sekali dan berlaku selama <strong>15 menit</strong>. Pastikan identitas pemilik akun, lalu berikan secara pribadi. Pengguna harus menggantinya setelah masuk.</p>
+    <p id="temporary-feedback" class="acct-message" role="status"></p>
+    <button id="temporary-copy" type="button" class="outline wide"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#copy"></use></svg>Salin kata sandi</button>
+    <button id="temporary-close" type="button" class="primary wide">Selesai</button>
+  </section>
+</dialog>
+
+<dialog id="drive-dialog" class="acct-dialog" aria-labelledby="drive-title">
+  <div class="admin-head">
+    <div><p>Admin utama</p><h2 id="drive-title">Google Drive</h2></div>
+    <button id="drive-close" class="link" type="button">Tutup</button>
+  </div>
+  <p class="drive-info">Setiap pegawai bisa mencentang Lampirkan bukti foto di laporan Bersama. Saat aktif, salinan JPEG hingga 32 KB masuk ke folder pribadi di Drive milikmu. Foto lama tetap di lokasi awal.</p>
+  <p id="drive-message" role="status" class="acct-message"></p>
+  <section id="drive-body" hidden>
+    <div class="wa-bar"><strong id="drive-state"></strong><button type="button" id="drive-refresh" class="link">Perbarui</button></div>
+    <p id="drive-usage" class="drive-info"></p>
+    <button type="button" class="outline wide" id="drive-toggle" hidden></button>
+    <button type="button" class="outline wide" id="drive-clean" hidden>Ulangi satu penghapusan tertunda</button>
+    <details id="drive-settings">
+      <summary id="drive-heading">Hubungkan akun Google</summary>
+      <ol class="drive-info">
+        <li>Buka DathafaApps di Safari atau Chrome. Aktifkan Google Drive API di Google Cloud.</li>
+        <li>Buat klien OAuth jenis Web application. Masukkan alamat berikut di Authorized redirect URIs.</li>
+      </ol>
+      <code id="drive-uri"></code>
+      <form id="drive-form" class="acct-form" method="post" autocomplete="off">
+        <label for="drive-client">Client ID Google</label>
+        <input id="drive-client" type="text" required maxlength="230" spellcheck="false" autocapitalize="none" autocomplete="off">
+        <label for="drive-secret">Client Secret Google</label>
+        <input id="drive-secret" type="password" required maxlength="256" autocomplete="off">
+        <label for="drive-password">Kata sandi admin DathafaApps</label>
+        <input id="drive-password" type="password" required maxlength="128" autocomplete="off">
+        <p class="drive-info">Google akan meminta izin untuk berkas aplikasi. Pilih akun pemilik folder dan kembali di tab ini.</p>
+        <button id="drive-connect" type="submit" class="primary wide">Lanjut ke Google</button>
+        <button id="drive-remove" type="button" class="link wide" hidden>Putuskan koneksi</button>
+      </form>
+    </details>
+  </section>
+</dialog>
+
+<dialog id="wa-dialog" class="acct-dialog" aria-labelledby="wa-title">
+  <div class="admin-head">
+    <div><p>Admin utama</p><h2 id="wa-title">Notifikasi WhatsApp</h2></div>
+    <button id="wa-close" class="link" type="button">Tutup</button>
+  </div>
+  <p class="wa-info">Kirim pemberitahuan saat ada laporan baru, populasi masuk, koreksi atau penghapusan di rekap Bersama. Foto dan catatan pribadi tetap di aplikasi.</p>
+  <p id="wa-message" role="status" class="acct-message"></p>
+  <section id="wa-content" hidden>
+    <div class="wa-bar"><strong id="wa-state"></strong><button id="wa-refresh" type="button" class="link">Perbarui</button></div>
+    <div id="wa-controls" hidden>
+      <button id="wa-test" type="button" class="outline">Kirim pesan uji</button>
+      <button id="wa-toggle" type="button" class="primary" hidden>Aktifkan</button>
+    </div>
+    <details id="wa-edit">
+      <summary id="wa-edit-label">Hubungkan ke Meta</summary>
+      <p class="wa-info">Di WhatsApp Manager buat templat <strong>dathafa_kandang</strong>, bahasa Indonesia, dengan empat parameter bernomor pada isi pesan. Tunggu persetujuan Meta.</p>
+      <blockquote id="wa-template">Pembaruan kandang {{1}} · {{2}}
+Jenis perubahan – {{3}}
+Jumlah ayam – {{4}}
+Buka rekap bulanan DathafaApps untuk melihat rinciannya.</blockquote>
+      <button type="button" class="link" id="wa-copy">Salin templat</button>
+      <form id="wa-config" autocomplete="off" method="post">
+        <label>Phone Number ID pengirim dari Meta
+          <input id="wa-sender" type="text" inputmode="numeric" maxlength="25" autocomplete="off" required placeholder="ID angka dari WhatsApp API Setup">
+        </label>
+        <label>Nomor WhatsApp penerima
+          <input id="wa-to" type="tel" inputmode="tel" autocomplete="off" required maxlength="24" placeholder="0812-3456-7890">
+        </label>
+        <label>Token akses WhatsApp Cloud API
+          <input id="wa-token" type="password" required autocomplete="off" spellcheck="false" maxlength="4096" placeholder="Token dari Meta">
+        </label>
+        <label>Kata sandi admin DathafaApps
+          <input id="wa-password" type="password" required autocomplete="off" maxlength="128">
+        </label>
+        <label class="wa-consent"><input id="wa-consent" type="checkbox" required>
+          <span>Penerima setuju menerima pesan. Biaya WhatsApp dari Meta bisa berlaku.</span>
+        </label>
+        <p class="wa-info">Setelah disimpan, kirim pesan uji dan periksa WhatsApp penerima sebelum mengaktifkan pengiriman otomatis.</p>
+        <button id="wa-save" class="primary wide" type="submit">Simpan pengaturan</button>
+        <button id="wa-remove" class="link wide" type="button" hidden>Hapus koneksi dan token</button>
+      </form>
+    </details>
+    <div id="wa-history" hidden>
+      <h3>Riwayat pengiriman</h3>
+      <p class="wa-info">Hingga 200 pesan dalam 30 hari. Penerimaan oleh Meta belum memastikan pesan sampai di HP.</p>
+      <ol id="wa-events"></ol>
+    </div>
+  </section>
+</dialog>
+<dialog id="qr-display" class="acct-dialog qr-panel" aria-labelledby="qr-title">
+  <h2 id="qr-title"></h2>
+  <p id="qr-description"></p>
+  <canvas id="qr-image" role="img" aria-labelledby="qr-title"></canvas>
+  <p id="qr-countdown" hidden></p>
+  <p id="qr-feedback" class="acct-message" role="status"></p>
+  <a id="qr-save" class="outline wide" download hidden>Simpan gambar QR</a>
+  <button type="button" id="qr-revoke" class="outline wide" hidden>Cabut QR</button>
+  <button type="button" id="qr-close" class="primary wide">Tutup</button>
+</dialog>
+
+<dialog id="qr-scanner" class="acct-dialog qr-panel" aria-labelledby="qr-scan-title">
+  <h2 id="qr-scan-title">Pindai QR</h2>
+  <p>Arahkan kamera ke QR DathafaApps atau pilih gambarnya dari perangkat ini.</p>
+  <video id="qr-video" muted playsinline autoplay hidden></video>
+  <p id="qr-scan-message" class="acct-message" role="status"></p>
+  <button type="button" id="qr-camera" class="primary wide">Buka kamera</button>
+  <button type="button" id="qr-pick" class="outline wide">Pilih gambar QR</button>
+  <input type="file" id="qr-file" accept="image/*" hidden>
+  <button type="button" id="qr-cancel" class="link wide">Batal</button>
+</dialog>

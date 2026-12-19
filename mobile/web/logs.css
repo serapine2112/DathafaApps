@@ -1,0 +1,135 @@
+.top .admin-navigation { gap:21px; margin-left:6px }
+.top .admin-navigation a { white-space:nowrap }
+@media(min-width:961px) and (max-width:1095px) {
+  .top .admin-navigation { gap:12px; margin-left:0 }
+  .top .admin-navigation a { font-size:13px; gap:5px; padding:0 }
+}
+@media(max-width:960px) {
+  .top .admin-navigation { gap:9px; margin-left:0 }
+}
+@media(max-width:535px) {
+  .top .admin-navigation { gap:0; height:55px; justify-content:space-between }
+  .top .admin-navigation a { padding:3px 2px; flex-direction:column; justify-content:center; gap:3px; font-size:12px; min-width:37px }
+  .top .admin-navigation .icon { width:18px; height:18px }
+}
+@media(max-width:355px) {
+  .top .admin-navigation a { padding:2px 0; font-size:11px; min-width:31px }
+}
+.log-heading,.log-tools,.log-section-title,.device-line,.log-summary,#logs-selection,#logs-footer { display:flex; align-items:center; gap:12px }
+.log-heading,.device-line,.log-summary,#logs-selection,#logs-footer { justify-content:space-between }
+.log-heading { flex-wrap:wrap }
+#logs-updated { font-size:14px }
+.log-tools { gap:9px }
+.log-tools button { min-height:44px; padding:9px 15px }
+.log-columns { display:grid; gap:22px; align-items:start; grid-template-columns:minmax(0, .56fr) minmax(0, 1fr) }
+.log-columns .card { min-width:0; padding:22px }
+.log-section-title { margin-bottom:17px; gap:10px; flex-wrap:wrap }
+#history-title { scroll-margin-top:18px }
+#device-count { font-size:13px; font-weight:600; color:var(--teal); margin-left:auto }
+.device-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px }
+#logs-page input,#logs-page select { display:block; min-width:0; width:100%; height:43px; padding:8px 10px; border-radius:10px; border:1px solid #cbdad3; background:white; font-size:14px; color:var(--ink); font-weight:400; box-sizing:border-box }
+#logs-page select { padding-right:3px; cursor:pointer; margin-top:0 }
+#logs-page input:focus,#logs-page select:focus { border-color:var(--teal) }
+#logs-page .link { color:var(--teal); min-height:35px; font-size:14px }
+#logs-page .link:hover { text-decoration:underline }
+#logs-devices,#logs-list { padding:0; margin:0; list-style:none }
+#logs-devices { max-height:670px; overflow:auto }
+.device-card { padding:17px 2px 10px; border-bottom:1px solid #dfeae4; overflow-wrap:anywhere }
+.device-line { align-items:flex-start; line-height:1.4; gap:6px }
+.device-line strong { min-width:0; font-size:16px; letter-spacing:-.25px }
+.device-line span { display:flex; align-items:center; gap:5px; flex-shrink:0; border-radius:12px; padding:4px 8px; font-size:12px; font-weight:600 }
+.device-line span:before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor }
+.device-online { color:#0d7954; background:#e8f7ef }
+.device-idle { color:#586965; background:#eff3f1 }
+.device-card p { margin-top:4px; font-size:14px }
+.device-owner { color:var(--teal); font-weight:600 }
+.device-current { margin-left:7px; border-left:1px solid #bdd4ca; padding-left:7px; color:#526b60; white-space:nowrap; font-size:12px }
+.device-os,.device-card .device-seen { color:#536b63; font-size:13px }
+.device-card .device-seen { margin-top:9px }
+.device-card .device-seen + .device-seen { margin-top:2px }
+.device-seen time { display:inline-block; margin-left:5px; font-variant-numeric:tabular-nums }
+.device-card button[aria-pressed=true] { text-decoration:underline }
+.device-help { margin:16px 0 1px; font-size:13px; color:#536b63 }
+.device-help summary { color:var(--teal); cursor:pointer; font-weight:600 }
+.device-help p { margin:9px 0 0; line-height:1.5 }
+#logs-selection { padding:6px 10px 6px 13px; border-radius:10px; background:#e9f6ee; margin-bottom:11px; color:#124f41; font-size:14px }
+#logs-selected { overflow-wrap:anywhere }
+#logs-all-devices { flex-shrink:0 }
+#logs-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:4px; border-radius:13px; background:#edf4f1; margin-bottom:14px }
+#logs-tabs button { min-height:38px; color:#395a4f }
+#logs-tabs [aria-pressed=true] { background:var(--teal); color:white }
+#logs-filter { display:grid; grid-template-columns:minmax(0,1fr) minmax(105px,.7fr) minmax(155px,.92fr) auto; gap:9px; align-items:end }
+#logs-filter label { font-size:13px; font-weight:600; min-width:0 }
+#logs-filter input,#logs-page #logs-role { margin-top:5px }
+#logs-filter button { padding:8px 14px; min-height:43px; margin:0; font-size:14px }
+.log-summary { margin:8px 0 4px; color:var(--muted); font-size:13px }
+.logs-caption { color:#536b63; font-size:13px; margin:14px 0 0; line-height:1.5 }
+#logs-caption { margin:0 0 10px }
+#logs-message,#devices-message { border-radius:10px; color:#40625a; margin:13px 0 0; font-size:14px; line-height:1.45; background:#eef6f2; padding:12px 14px; overflow-wrap:anywhere }
+#logs-message.error,#devices-message.error { color:#923718; background:#fff0e9 }
+#logs-list li { display:grid; align-items:start; grid-template-columns:106px minmax(0,1fr) auto; gap:12px; padding:14px 2px; border-top:1px solid #e3ece7; font-size:15px; overflow-wrap:anywhere }
+#logs-list time { font-size:14px; font-variant-numeric:tabular-nums }
+#logs-list small { display:block; color:#536b63; margin-top:3px; font-size:13px; line-height:1.42 }
+#logs-list .log-who { color:var(--teal) }
+#logs-list .device-history { color:#42635b; font:inherit; display:inline; text-align:left; overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:#95ada5; text-underline-offset:3px }
+#logs-list .device-history:hover { color:var(--teal); text-decoration-color:currentColor }
+#logs-list li > span { font-weight:600; font-size:12px; padding:5px 9px; color:#105b4c; background:#eaf6ef; border-radius:8px }
+#logs-list li > span.failed { color:#95351a; background:#fff0e9 }
+#logs-footer { padding-top:12px; border-top:1px solid #e3ece7 }
+#logs-footer button:disabled { cursor:default; opacity:.48 }
+@media(max-width:1030px) {
+  .log-columns { gap:15px; grid-template-columns:minmax(0,.61fr) minmax(0,1fr) }
+  .log-columns .card { padding:16px }
+  #logs-filter { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #logs-filter button { width:100% }
+}
+@media(max-width:900px) {
+  .log-columns { grid-template-columns:minmax(0,1fr) }
+  #logs-page input,#logs-page select { font-size:16px }
+}
+@media(max-width:600px) {
+  .log-tools { display:grid; grid-template-columns:1.1fr 1fr; width:100% }
+  .log-tools button { padding:8px; font-size:14px }
+  #logs-updated { font-size:13px }
+  .log-section-title { margin-bottom:13px }
+  #logs-list li { grid-template-columns:minmax(0,1fr) auto; gap:6px; padding:12px 0 }
+  #logs-list time { grid-column:1/-1; font-size:12px; color:#536b63 }
+  #logs-list time small { display:inline; margin-left:7px; font-size:12px }
+  #logs-tabs { gap:0; margin:14px 0 10px }
+  #logs-tabs button { font-size:13px }
+  #logs-filter { gap:8px; grid-template-columns:minmax(0,1.17fr) minmax(0,1fr) }
+  #logs-page input,#logs-page select { padding:7px 6px }
+  #logs-day { appearance:none; text-align:left }
+  #logs-footer button { font-size:13px; padding:7px 9px }
+}
+@media(max-width:390px) {
+  .log-columns .card { padding:13px }
+  #logs-tabs button { font-size:12px }
+  #logs-page .log-section-title { gap:7px }
+  #device-count { font-size:12px }
+  #logs-page #device-search { font-size:14px }
+  #logs-filter button { padding:7px }
+}
+@media screen {
+  :root[data-theme="dark"] #logs-page :is(input,select) { background:var(--field); border-color:var(--edge) }
+  :root[data-theme="dark"] #logs-page :is(input,select):focus { border-color:var(--teal) }
+  :root[data-theme="dark"] :is(.device-card,.device-current,#logs-list li,#logs-footer) { border-color:var(--line) }
+  :root[data-theme="dark"] :is(.device-online,#logs-list li > span,#logs-selection) {
+    color:var(--teal); background:var(--light);
+  }
+  :root[data-theme="dark"] .device-idle { color:var(--muted); background:var(--raised) }
+  :root[data-theme="dark"] :is(.device-current,.device-os,.device-seen,.device-help,.logs-caption) { color:var(--muted) }
+  :root[data-theme="dark"] #logs-tabs { background:var(--field) }
+  :root[data-theme="dark"] #logs-tabs button { color:var(--muted) }
+  :root[data-theme="dark"] #logs-tabs button:hover { color:var(--ink) }
+  :root[data-theme="dark"] #logs-tabs button[aria-pressed=true] { color:var(--on-accent); background:var(--accent) }
+  :root[data-theme="dark"] :is(#logs-message,#devices-message) { color:var(--ink); background:var(--raised) }
+  :root[data-theme="dark"] :is(#logs-message.error,#devices-message.error,#logs-list li > span.failed) {
+    color:var(--danger); background:var(--danger-bg);
+  }
+  :root[data-theme="dark"] #logs-list :is(time,small) { color:var(--muted) }
+  :root[data-theme="dark"] #logs-list .log-who { color:var(--teal) }
+  :root[data-theme="dark"] #logs-list .device-history { color:var(--ink); text-decoration-color:var(--muted) }
+  :root[data-theme="dark"] #logs-list .device-history:hover { color:var(--teal); text-decoration-color:currentColor }
+}
+@media print { #logs-page { display:none!important } }

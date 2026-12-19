@@ -1,0 +1,24 @@
+#journal-dialog{width:min(94vw,640px);max-width:94vw;max-height:90vh;overflow:auto}
+#journal-dialog .journal-wide{grid-column:1/-1}
+#journal-dialog h3{font-size:16px;margin:22px 0 6px}
+#journal-dialog input,#journal-dialog textarea{font-size:16px}
+#journal-dialog textarea{resize:vertical}
+#journal-dialog .journal-actions,#journal-dialog .journal-heading,#library .journal-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#journal-dialog .journal-heading{flex-wrap:nowrap;align-items:baseline}
+#journal-dialog .journal-heading h2{font-size:19px}
+#journal-dialog .journal-actions{position:sticky;bottom:-1px;padding:12px 0;background:white;border-top:1px solid var(--line);margin-top:12px}
+#journal-submit{margin-left:auto}
+#journal-error{color:#a63826}
+#journal-feedback{font-size:14px;color:var(--teal);margin:0 0 14px}
+#journal-feedback.error{color:#a63826}
+#library .papers article{min-width:0;overflow-wrap:anywhere}
+#library .journal-actions button{min-height:40px;padding:8px 13px}
+@media(max-width:480px){
+  #journal-dialog{padding:16px}
+  #journal-dialog .journal-actions{gap:10px}
+  #journal-dialog .journal-actions button{width:100%}
+}
+@media screen {
+  :root[data-theme="dark"] #journal-dialog .journal-actions { background:var(--surface) }
+  :root[data-theme="dark"] :is(#journal-error,#journal-feedback.error) { color:var(--danger) }
+}

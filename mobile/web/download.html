@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="color-scheme" content="dark light">
+  <script src="/static/v3/theme.js"></script>
+  <meta name="description" content="Unduh DathafaApps untuk Android atau pasang versi web di iPhone.">
+  <title>Unduh aplikasi · DathafaApps</title>
+  <link rel="icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body { color:#17372e; background:#f2f7f4; padding:0 18px 32px }
+    main { width:min(100%,810px); margin:0 auto }
+    .brand, .hero, .platform h2, .access, #share-app { display:flex; align-items:center }
+    .brand { justify-content:space-between; gap:8px; padding:24px 0 }
+    .brand .logo { font-size:23px }
+    .brand img { border-radius:11px; margin-right:9px }
+    #share-app { margin-left:auto; min-height:44px; gap:7px; color:#126351; padding:0 12px; border-radius:12px }
+    #share-app:hover { background:#e1efe7 }
+    #share-message { text-align:right; margin:-12px 0 14px; font-size:14px; color:#126351; overflow-wrap:anywhere; user-select:all }
+    .sheet { background:white; border:1px solid #d9e7df; border-radius:24px; overflow:hidden; box-shadow:0 16px 46px #1738300a }
+    .hero { gap:16px; justify-content:space-between; background:#e5f4eb; padding:15px 30px 15px 36px }
+    .hero h1 { font-size:clamp(27px,4.5vw,36px); line-height:1.12; letter-spacing:-1.15px }
+    .hero p { color:#426556; max-width:340px; margin-top:9px; font-size:16px }
+    .hero img { width:33%; height:auto; max-width:230px }
+    .options { display:grid; grid-template-columns:1fr 1fr }
+    .platform { min-width:0; padding:30px 36px 32px }
+    .platform + .platform { border-left:1px solid #dfebe4 }
+    .platform h2 { font-size:21px; line-height:1.3; letter-spacing:-.45px; gap:9px }
+    .platform h2 svg { width:24px; height:24px; fill:#126351 }
+    .platform p, .platform ol { color:#475f56; margin:10px 0 0; line-height:1.55 }
+    .platform ol { padding-left:20px }
+    .platform li + li { margin-top:6px }
+    .platform li::marker { font-weight:600; color:#14705a }
+    .platform strong { color:#203f35; font-weight:600 }
+    .access { gap:9px; justify-content:center; min-height:48px; border-radius:11px; font-size:16px; margin:16px 0 0 }
+    #download-apk { background:#106451; color:white }
+    #download-apk:hover { background:#0c5444; text-decoration:none }
+    .platform details { margin-top:12px; color:#526d62; font-size:13px }
+    .platform summary { cursor:pointer; width:fit-content }
+    .platform code { display:block; margin-top:6px; overflow-wrap:anywhere; user-select:all }
+    .access-note { color:#546e62; text-align:center; font-size:14px; margin:17px auto 0; max-width:490px }
+    #public-qr { text-align:center; padding:18px 15px; border-top:1px solid #dfebe4 }
+    #public-qr summary { cursor:pointer; font-weight:600; color:#126351 }
+    #public-qr canvas { display:block; width:min(240px,100%); height:auto; margin:10px auto }
+    #public-qr p { font-size:14px; margin-top:12px; color:#475f56 }
+    @media(max-width:660px) {
+      body { padding:0 14px 26px }
+      main { max-width:460px }
+      .brand { padding:12px 2px }
+      .brand .logo { font-size:20px }
+      .brand img { width:32px; height:32px; margin-right:7px }
+      #share-app { padding:0 4px; font-size:14px }
+      #share-message { margin:0 0 10px }
+      .sheet { border-radius:20px }
+      .hero { padding:20px 9px 20px 20px; gap:0 }
+      .hero h1 { font-size:24px; line-height:1.13 }
+      .hero img { width:36% }
+      .hero p { font-size:14px; margin-top:6px; line-height:1.4 }
+      .options { display:block }
+      .platform { padding:20px }
+      .platform + .platform { border-left:0; border-top:1px solid #dfebe4 }
+      .platform h2 { font-size:20px }
+      .access { margin-top:13px }
+      .access-note { padding:0 8px }
+    }
+    @media(max-width:365px) {
+      #share-app { font-size:0; width:39px; padding:0; gap:0 }
+    }
+    @media screen {
+      :root[data-theme="dark"] body { background:var(--page); color:var(--ink) }
+      :root[data-theme="dark"] .sheet { background:var(--surface); border-color:var(--line); box-shadow:0 16px 46px #0002 }
+      :root[data-theme="dark"] .hero { background:var(--light) }
+      :root[data-theme="dark"] :is(.hero p,.platform p,.platform ol,.platform details,.access-note,#public-qr p) { color:var(--muted) }
+      :root[data-theme="dark"] :is(#share-app,#share-message,#public-qr summary) { color:var(--teal) }
+      :root[data-theme="dark"] #share-app:hover { background:var(--raised) }
+      :root[data-theme="dark"] .platform strong { color:var(--ink) }
+      :root[data-theme="dark"] .platform li::marker { color:var(--teal) }
+      :root[data-theme="dark"] .platform h2 svg { fill:var(--teal) }
+      :root[data-theme="dark"] :is(.platform + .platform,#public-qr) { border-color:var(--line) }
+      :root[data-theme="dark"] #download-apk { background:var(--accent); color:var(--on-accent) }
+      :root[data-theme="dark"] #download-apk:hover { background:#8ceacc }
+    }
+  </style>
+  <link rel="stylesheet" href="/static/v3/theme.css">
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <a class="logo" href="/app-v3"><img src="/static/icon-192.png" width="38" height="38" alt="">Dathafa<span>Apps</span></a>
+      <button type="button" id="share-app" aria-label="Bagikan" hidden><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#share"></use></svg>Bagikan</button>
+      <button type="button" data-theme-toggle aria-label="Gunakan mode terang"></button>
+    </div>
+    <p id="share-message" role="status"></p>
+    <div class="sheet">
+      <div class="hero">
+        <div>
+          <h1>Pasang di HP</h1>
+          <p>Catat kondisi ayam dan pantau rekap kandang bersama tim.</p>
+        </div>
+        <img src="/static/chicken.svg" alt="" width="320" height="200">
+      </div>
+      <div class="options">
+        <section class="platform">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 18a11 11 0 0 1 5.7-9.6L4.6 4.9a.7.7 0 0 1 1.2-.7l2.2 3.6a11 11 0 0 1 8 0l2.2-3.6a.7.7 0 0 1 1.2.7l-2.1 3.5A11 11 0 0 1 23 18Zm5.9-3.4a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Zm10.2 0a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2Z"/></svg>Android 12 ke atas</h2>
+          {% if release %}
+          <p>Versi {{ release.version }} · {{ size_kb }} KB</p>
+          <a class="access" id="download-apk" download href="{{ url_for('download_android') }}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#download"></use></svg>Unduh APK</a>
+          <p>Buka file yang diunduh, lalu pilih <strong>Instal</strong> atau <strong>Perbarui</strong>.</p>
+          <details><summary>Periksa kode SHA-256</summary><code>{{ release.sha256 }}</code></details>
+          {% else %}
+          <p>APK belum tersedia. Kamu tetap bisa memakai DathafaApps di browser.</p>
+          {% endif %}
+        </section>
+        <section class="platform">
+          <h2><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" color="#126351" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19.5h4M10 4h4"/></g></svg>iPhone</h2>
+          <ol>
+            <li>Di Safari, ketuk <strong>Buka versi web</strong>.</li>
+            <li>Di halaman aplikasi, pilih <strong>Bagikan</strong> lalu <strong>Tambahkan ke Layar Utama</strong>.</li>
+            <li>Ketuk <strong>Tambah</strong>.</li>
+          </ol>
+          <a class="access outline" id="open-web" href="/app-v3">Buka versi web <span aria-hidden="true">→</span></a>
+        </section>
+      </div>
+      <details id="public-qr" hidden>
+        <summary>Tampilkan QR unduhan</summary>
+        <p>Pindai untuk membuka pilihan instalasi Android dan iPhone.</p>
+        <canvas id="download-code" role="img" aria-label="Kode QR halaman unduhan DathafaApps"></canvas>
+        <a id="download-code-save" download>Simpan QR unduhan</a>
+      </details>
+    </div>
+    <p class="access-note">Sudah punya akun? <a href="/app-v3">Masuk di browser</a></p>
+  </main>
+  <script src="/static/qr/qrcode.min.js" defer></script>
+  <script src="/static/v3/qr.js" defer></script>
+  <script>
+    const button = document.getElementById('share-app');
+    const message = document.getElementById('share-message');
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const url = new URL('/unduh', location.origin).href;
+      message.textContent = '';
+      if (navigator.share) {
+        try {
+          await navigator.share({title:'Unduh DathafaApps', url});
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        message.textContent = 'Tautan unduhan disalin.';
+      } catch {
+        message.textContent = url;
+      }
+    });
+  </script>
+</body>
+</html>

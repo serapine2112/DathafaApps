@@ -1,0 +1,112 @@
+.top{gap:22px}
+.top nav{margin-left:12px;gap:22px}
+#view-month{display:block;margin-top:12px}
+#record-case{font-size:14px}
+#save-help{font-size:13px;color:var(--teal)}
+.group-input{min-width:0;margin:22px 0 14px;padding:0;border:none}
+.group-input legend{padding:0;font-size:15px;font-weight:650}
+.group-input .hint{margin:5px 0 0}
+.group-input .count-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:end;margin:12px 0 8px}
+.group-input .count-dead_sick{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,.4fr);gap:14px;align-items:center;grid-column:1/-1;border-radius:10px;background:#f4f8f6;padding:9px 10px;color:#405e54}
+.group-input .count-dead_sick input{margin-top:0}
+.count-sick::before,.count-dead::before{content:"";display:inline-block;vertical-align:1px;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#df921c}
+.count-dead::before{background:#d66051}
+.batch-count-label,#legacy-condition{grid-column:1/-1}
+.flock-intro,.toolbar,.filters,.filters label,.table-head,.pager,.summary-note,#xls,.number div{display:flex;align-items:center;gap:10px}
+.flock-intro,.table-head{justify-content:space-between;gap:20px}
+.flock-intro .primary{padding-inline:16px}
+.toolbar{flex-wrap:wrap}
+.filters{gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.filters label{color:#455d55;font-size:14px;font-weight:600;min-width:0}
+.filters input,.filters select,.ledger-dialog input,.ledger-dialog select,.records input{padding:10px 12px;border:1px solid #d1dfd8;background:white;border-radius:9px;color:var(--ink);font-size:14px;font-weight:400;min-width:0;height:43px;margin-top:0}
+.filters select{width:177px;overflow:hidden}
+#xls{margin-left:auto;color:var(--teal);font-size:14px}
+#xls:not([href]){opacity:.55;pointer-events:none}
+#xls:hover{text-decoration:none}
+#dashboard[aria-busy]{opacity:.55;pointer-events:none}
+#flock-feedback{font-size:14px;background:#e2f4ea;color:var(--teal);padding:10px 14px;border-radius:9px;margin:0 0 16px;overflow-wrap:anywhere}
+#flock-feedback.error,.ledger-dialog .entry-error{background:#fff1e9;color:#973418}
+.totals{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.number{padding:19px 22px;border-radius:15px}
+.number div{font-size:15px;font-weight:600;gap:8px}
+.number strong{display:block;font-size:36px;line-height:1.2;letter-spacing:-1px;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.number span,.summary-note,#flock details,.empty,.pager{font-size:13px;color:var(--muted)}
+.number i{width:10px;height:10px;border-radius:50%;background:var(--point)}
+.number.total{background:#115f50;color:white;--point:#b2efcb;border-color:#115f50}
+.number.total span{color:#d8efe6}
+.healthy{--point:#23996c;--pill:#e5f7ee;--type:#146445}
+.sick{--point:#df921c;--pill:#fff1d5;--type:#89520a}
+.dead{--point:#d66051;--pill:#ffedea;--type:#a13b2c}
+.summary-note{margin:18px 3px 22px}
+.breakdown,.records{margin-top:20px;min-width:0}
+.scroll{overflow:auto}
+#flock table{border-collapse:collapse;width:100%;font-size:14px;margin-top:18px;text-align:left;font-variant-numeric:tabular-nums}
+#flock th{color:#596e65;font-size:13px;font-weight:600;background:#f4f7f5;white-space:nowrap}
+#flock td,#flock th{padding:13px 14px;vertical-align:middle;border-bottom:1px solid #e7eeea}
+.breakdown td:first-child,.records td:nth-child(2){font-weight:600}
+.breakdown :is(td,th):not(:first-child){text-align:right}
+#flock td{max-width:240px;overflow-wrap:anywhere}
+.records td:first-child,.records td:last-child,.records td button{white-space:nowrap}
+.records td small{display:block;font-size:12px}
+.records td:nth-child(5){min-width:135px}
+.records td:nth-child(5) strong{display:block;font-size:13px;font-weight:600;color:var(--teal)}
+#flock details{margin-top:17px}
+#flock summary{cursor:pointer;font-weight:600;color:var(--teal)}
+#flock details p{margin-top:8px}
+.condition{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:600;font-size:13px;background:var(--pill);color:var(--type)}
+.records .edit-record{min-height:36px;padding:5px 14px;font-size:14px}
+.records input{width:248px;max-width:100%}
+.pager{justify-content:flex-end;margin-top:14px}
+.pager .outline{min-height:34px;padding:6px}
+.pager .outline:disabled{cursor:default;opacity:.4}
+.empty{padding:22px 10px;text-align:center}
+.ledger-dialog{width:490px;max-width:94vw;max-height:92dvh}
+.ledger-dialog dialog,.ledger-dialog form{min-width:0}
+.ledger-dialog .fields{margin-bottom:16px}
+.ledger-dialog :is(input,select){margin-top:6px}
+.ledger-dialog form>label{font-size:14px;font-weight:600}
+.ledger-dialog p{margin:12px 0}
+.ledger-dialog .entry-error{font-size:14px;padding:10px;border-radius:8px}
+.ledger-dialog .pair{margin-top:18px}
+@media(max-width:1090px){
+  .local{display:none}
+  #new-case{margin-left:auto}
+  .flock-intro{flex-direction:column;align-items:start}
+  .top nav{gap:12px;margin:0}
+}
+@media(max-width:870px){
+  .top{flex-wrap:wrap;gap:6px;padding-top:12px}
+  .top nav{order:3;width:100%;justify-content:space-around;height:48px}
+  .totals{grid-template-columns:1fr 1fr;gap:12px}
+  .filters{gap:12px}
+  .filters label{flex:1;align-items:stretch;flex-direction:column;gap:5px}
+  .filters select{width:100%}
+  #xls{align-self:flex-end}
+}
+@media(max-width:620px){
+  .top nav{justify-content:space-between;gap:0}
+  .top nav a{font-size:13px;padding:0 2px;gap:5px}
+  .top nav .icon{display:none}
+  .toolbar,.table-head{width:100%;align-items:stretch}
+  .table-head{flex-direction:column;gap:12px}
+  .toolbar button{flex:1;min-height:48px;padding:8px;font-size:13px}
+  .toolbar button .icon{width:16px}
+  .filters{display:grid;grid-template-columns:1fr 1fr}
+  #xls{grid-column:1/-1;margin:0;justify-content:center}
+  .number{padding:16px 13px}
+  .number strong{font-size:30px}
+  .number div{font-size:14px}
+  .number span{font-size:12px}
+  .records input{width:100%}
+  .ledger-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ledger-dialog :is(input,select){width:100%;padding:7px}
+  .summary-note{align-items:start}
+}
+@media(max-width:365px){
+  .top nav a{font-size:12px}
+  .top .logo{font-size:19px}
+  .top .logo svg{width:29px;margin-right:6px}
+  #new-case{padding:9px}
+  .ledger-dialog form>.fields{grid-template-columns:minmax(0,1fr)}
+}
+@media print{#save-report,.toolbar,#xls,.pager,.filters,.table-head input{display:none!important}}

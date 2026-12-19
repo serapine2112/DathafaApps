@@ -1,0 +1,35 @@
+<dialog id="mode-dialog" class="ledger-dialog" aria-labelledby="mode-title">
+  <div class="mode-heading"><h2 id="mode-title">Akun saya</h2>
+    <button type="button" class="link" id="mode-close" aria-label="Tutup">Tutup</button>
+  </div>
+  <div class="profile-row"><span id="profile-initial"></span><div><strong id="profile-name"></strong><small id="profile-role"></small></div></div>
+  <button class="primary wide" type="button" id="open-admin" hidden>Dashboard admin</button>
+  <button class="outline wide" type="button" id="change-password">Ubah kata sandi</button>
+  <form id="device-form" autocomplete="off" method="post">
+    <label for="device-label">Nama perangkat ini <small>(opsional)</small></label>
+    <p id="device-description"></p>
+    <div class="device-controls">
+      <input id="device-label" type="text" maxlength="48" placeholder="Mis. HP Kandang 02" spellcheck="false"
+             autocomplete="off" aria-describedby="device-description device-hint">
+      <button class="outline" id="device-save" type="submit">Simpan</button>
+    </div>
+    <p id="device-hint">Admin dapat melihat nama perangkat dan aktivitas akun ini. Kosongkan nama untuk memakai keterangan otomatis.</p>
+    <p id="device-feedback" role="status"></p>
+  </form>
+  <hr>
+  <h3>Penyimpanan rekap</h3>
+  <p id="active-storage"></p>
+  <p class="hint" id="offline-state" role="status"></p>
+  <button class="outline wide" type="button" id="switch-mode"></button>
+  <hr>
+  <h3>Pembaruan aplikasi</h3>
+  <p class="hint" id="update-status" role="status">Versi baru diperiksa otomatis setiap 5 menit selama aplikasi terbuka dan online.</p>
+  <button class="outline wide" type="button" id="check-update">Periksa pembaruan</button>
+  <a class="outline" id="share-link" href="/unduh"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#share"></use></svg>Bagikan aplikasi</a>
+  <button class="outline wide" type="button" id="logout">Keluar dari akun</button>
+  <p id="mode-error" role="alert" class="entry-error"></p>
+</dialog>
+<aside id="update-notice" role="status" hidden>
+  <span>Pembaruan siap. Simpan isian sebelum memuat ulang.</span>
+  <button type="button" id="apply-update" class="outline">Muat ulang</button>
+</aside>

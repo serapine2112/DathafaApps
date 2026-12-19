@@ -1,0 +1,73 @@
+<section id="logs-page" hidden aria-labelledby="logs-title">
+  <div class="intro log-heading">
+    <div>
+      <h1 id="logs-title">Log dan perangkat</h1>
+      <p id="logs-updated" role="status">Memeriksa sesi…</p>
+    </div>
+    <div class="log-tools">
+      <button id="logs-back" class="outline" type="button">Kelola pengguna</button>
+      <button id="logs-refresh" class="primary" type="button">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.2 8.2 0 1 0-1.4 7M20 4v6h-6"/></svg>
+        Perbarui
+      </button>
+    </div>
+  </div>
+  <div class="log-columns">
+    <section class="card device-panel" aria-labelledby="device-title">
+      <div class="log-section-title">
+        <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 16H3V4h17v3M9 16v4m-4 0h5"/><rect x="13" y="9" width="9" height="13" rx="2"/><path d="M17 19h1"/></svg></span>
+        <h2 id="device-title">Perangkat</h2>
+        <span id="device-count" hidden></span>
+      </div>
+      <div class="device-search">
+        <input type="search" id="device-search" placeholder="Cari perangkat atau akun" aria-label="Cari perangkat atau akun" autocomplete="off" maxlength="80">
+        <select id="device-status" aria-label="Status perangkat">
+          <option value="all">Semua</option><option value="online">Online</option><option value="idle">Tidak aktif</option>
+        </select>
+      </div>
+      <p id="devices-message" role="status"></p>
+      <ul id="logs-devices" aria-label="Sesi yang masih masuk"></ul>
+      <details class="device-help">
+        <summary>Cara membaca status perangkat</summary>
+        <p>Setiap baris mewakili satu sesi login. Dua browser di satu HP bisa muncul sebagai dua sesi.</p>
+        <p>Online berarti aplikasi menghubungi server dalam dua menit terakhir. Sesi yang masih masuk tetapi tidak lagi mengirim kabar ditandai tidak aktif. Keluar atau masa login habis akan menghapus sesi dari daftar.</p>
+        <p>Nama berasal dari model yang terdeteksi atau nama yang diisi pengguna di <strong>Akun saya</strong>. Beberapa browser hanya memberi jenis perangkat.</p>
+        <p>Untuk memeriksa sesi yang sudah berakhir, pilih nama perangkat yang bergaris bawah di riwayat aktivitas.</p>
+      </details>
+    </section>
+    <section class="card history-panel" aria-labelledby="history-title">
+      <div class="log-section-title">
+        <span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-1v5l3 2"/></svg></span>
+        <h2 id="history-title" tabindex="-1">Riwayat aktivitas</h2>
+      </div>
+      <div id="logs-selection" hidden>
+        <span id="logs-selected"></span>
+        <button type="button" id="logs-all-devices" class="link">Semua sesi</button>
+      </div>
+      <div id="logs-tabs" role="group" aria-label="Jenis log">
+        <button type="button" data-log="all" aria-pressed="true">Semua</button>
+        <button type="button" data-log="login" aria-pressed="false">Login</button>
+        <button type="button" data-log="activity" aria-pressed="false">Aktivitas</button>
+        <button type="button" data-log="username" aria-pressed="false">Username</button>
+      </div>
+      <form id="logs-filter">
+        <label>Username<input type="search" id="logs-name" placeholder="@nama" maxlength="31" autocapitalize="none" autocomplete="off" spellcheck="false"></label>
+        <label>Peran<select id="logs-role"><option value="">Semua</option><option value="admin">Admin</option><option value="user">Pegawai</option></select></label>
+        <label>Tanggal (WIB)<input type="date" min="2000-01-01" id="logs-day"></label>
+        <button class="primary" id="logs-apply" type="submit">Tampilkan</button>
+      </form>
+      <div class="log-summary">
+        <p id="logs-count" role="status"></p>
+        <button class="link" id="logs-clear" type="button">Atur ulang</button>
+      </div>
+      <p id="logs-caption" class="logs-caption" hidden></p>
+      <p id="logs-message" role="status"></p>
+      <ol id="logs-list" aria-label="Riwayat terbaru lebih dahulu"></ol>
+      <div id="logs-footer" hidden>
+        <button id="logs-prev" type="button" class="outline">← Sebelumnya</button>
+        <button id="logs-next" type="button" class="outline">Berikutnya →</button>
+      </div>
+      <p class="logs-caption">Tersimpan hingga 90 hari atau 20.000 kejadian terbaru. Data pribadi di perangkat tidak direkam.</p>
+    </section>
+  </div>
+</section>

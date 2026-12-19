@@ -1,0 +1,88 @@
+<section id="flock" hidden>
+  <div class="intro flock-intro">
+    <div>
+      <h1>Rekap bulanan</h1>
+      <p>Pantau kondisi ayam per kandang dan riwayat perubahannya.</p>
+    </div>
+    <div class="toolbar">
+      <button class="outline" id="batch-open">{{ icon('plus') }}Daftarkan kelompok</button>
+      <button class="primary" id="record-open">{{ icon('pen') }}Catat kondisi</button>
+    </div>
+  </div>
+  <div class="filters">
+    <label>Bulan<input type="month" id="period" max="{{ today[:7] }}" value="{{ today[:7] }}"></label>
+    <label>Kandang<select id="coop-filter"><option value="">Semua kandang</option></select></label>
+    <a class="outline" id="xls" href="/api/monthly.xls" download>{{ icon('download') }}Unduh XLS</a>
+  </div>
+  <p id="flock-feedback" role="status"></p>
+  <div id="dashboard">
+    <div class="totals">
+      {% for key, label, unit in [('total','Total ayam','tercatat'),('healthy','Sehat','status terakhir'),('sick','Sakit','status terakhir'),('dead','Mati','bulan ini')] %}
+      <article class="card number {{ key }}">
+        <div><i></i>{{ label }}</div><strong id="count-{{ key }}">0</strong>
+        <span>{{ unit }}</span>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="summary-note">{{ icon('info') }}<span id="ever-sick"></span></p>
+    <section class="card breakdown">
+      <h2>Ringkasan per kandang</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Kandang</th><th>Sehat</th><th>Sakit</th><th>Mati</th><th>Total ayam</th><th>Kasus sakit</th></tr></thead>
+          <tbody id="coop-rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="coop-empty" hidden>Belum ada data untuk pilihan ini. Daftarkan populasi ayam sehat atau catat perubahan di kandang.</p>
+      <details>
+        <summary>Cara membaca jumlah ayam</summary>
+        <p>Daftarkan populasi awal agar jumlah sehat dapat dihitung. Jika 100 ayam sehat terdaftar lalu 2 sakit dan 1 lainnya mati, tersisa 97 sehat dan 2 sakit. Jika satu dari dua ayam sakit itu kemudian mati, catat 1 mati dan isi 1 pada bagian yang sebelumnya sakit.</p>
+        <p>Jumlah sehat dan sakit berlanjut ke bulan berikutnya. Total ayam mencakup ayam hidup dan yang mati pada bulan pilihan. Kasus sakit menjumlahkan kejadian sakit selama bulan itu, termasuk yang kemudian sembuh atau mati.</p>
+      </details>
+    </section>
+    <section class="card records">
+      <div class="table-head">
+        <h2>Riwayat laporan</h2>
+        <input type="search" id="query" placeholder="Cari kandang atau catatan" aria-label="Cari kandang atau catatan">
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Kandang</th><th>Sakit baru</th><th>Mati</th><th>Rincian dan catatan</th><th>Tindakan</th></tr></thead>
+          <tbody id="bird-rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="bird-empty" hidden>Tidak ada catatan yang sesuai.</p>
+      <div class="pager"><span id="range"></span><button id="back-page" class="outline" aria-label="Halaman sebelumnya">{{ icon('back') }}</button><button id="next-page" class="outline" aria-label="Halaman berikutnya">{{ icon('arrow') }}</button></div>
+      <p id="table-note" class="hint">Setiap baris memuat satu laporan. Lihat ringkasan per kandang untuk jumlah ayam terkini pada bulan pilihan.</p>
+    </section>
+  </div>
+</section>
+<datalist id="coop-codes"></datalist>
+<dialog id="entry-dialog" class="ledger-dialog">
+  <form id="entry">
+    <h2 id="entry-title">Catat kondisi</h2>
+    <p class="hint" id="entry-help"></p>
+    <div class="fields">
+      <label>Tanggal<input id="entry-day" type="date" max="{{ today }}" min="1900-01-01" required></label>
+      <label>Nomor kandang<input id="entry-coop" list="coop-codes" maxlength="24" placeholder="Mis. 01" required></label>
+      <label id="legacy-condition" hidden>Kondisi satu ayam pada data lama<select id="entry-status" disabled required><option value="healthy">Sehat</option><option value="sick">Sakit</option><option value="dead">Mati</option></select></label>
+    </div>
+    {{ count_fields('entry') }}
+    <label>Catatan <small>(opsional)</small><textarea rows="2" maxlength="600" id="entry-note" placeholder="Perubahan yang terlihat di kandang"></textarea></label>
+    <p class="entry-error" role="alert"></p>
+    <div class="pair"><button type="button" class="outline cancel">Batal</button><button class="primary" id="entry-save">Simpan catatan</button></div>
+  </form>
+</dialog>
+<dialog class="ledger-dialog" id="batch-dialog">
+  <form id="batch">
+    <h2>Daftarkan kelompok ayam sehat</h2>
+    <p class="hint">Masukkan populasi awal atau ayam sehat yang baru masuk. Jumlah ini ditambahkan ke rekap. Jangan daftarkan ulang ayam yang sudah tercatat.</p>
+    <div class="fields">
+      <label>Tanggal<input id="batch-day" type="date" max="{{ today }}" min="1900-01-01" required></label>
+      <label>Nomor kandang<input id="batch-coop" list="coop-codes" maxlength="24" placeholder="Mis. 01" required></label>
+      <label class="batch-count-label">Jumlah ayam sehat<input id="batch-count" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="Mis. 100" required></label>
+    </div>
+    <p class="entry-error" role="alert"></p>
+    <div class="pair"><button type="button" class="outline cancel">Batal</button><button class="primary" id="batch-save">Daftarkan</button></div>
+  </form>
+</dialog>
